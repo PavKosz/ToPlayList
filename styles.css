@@ -1,0 +1,334 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(20, 20, 30, 0.95);
+    border: 2px solid #00ff88;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #00ff88;
+    padding-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff88;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #b0b0b0;
+    font-size: 1.1em;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.search-box,
+.filter-select {
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #00ff88;
+    border-radius: 5px;
+    color: #e0e0e0;
+    font-size: 1em;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-select {
+    cursor: pointer;
+}
+
+.search-box:focus,
+.filter-select:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    border-color: #00ffff;
+}
+
+.clear-btn {
+    padding: 10px 15px;
+    background: rgba(255, 80, 80, 0.2);
+    border: 1px solid #ff5050;
+    border-radius: 5px;
+    color: #ff5050;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.clear-btn:hover {
+    background: rgba(255, 80, 80, 0.3);
+    box-shadow: 0 0 10px rgba(255, 80, 80, 0.5);
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.input-field {
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #00ff88;
+    border-radius: 5px;
+    color: #e0e0e0;
+    font-size: 1em;
+    flex: 1;
+    min-width: 150px;
+}
+
+.input-field:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    border-color: #00ffff;
+}
+
+.add-btn {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #00ff88, #00ffcc);
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s;
+}
+
+.add-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+}
+
+.add-btn:active {
+    transform: scale(0.98);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid #00ff88;
+    border-radius: 5px;
+    padding: 15px;
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    color: #b0b0b0;
+    font-size: 0.9em;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2em;
+    color: #00ff88;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.games-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.section {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid #00ff88;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.section-title {
+    color: #00ff88;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.3);
+    padding-bottom: 10px;
+}
+
+.game-list {
+    list-style: none;
+}
+
+.game-item {
+    background: rgba(0, 255, 136, 0.05);
+    border-left: 3px solid #00ff88;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    transition: all 0.3s;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.game-item:hover {
+    background: rgba(0, 255, 136, 0.1);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+}
+
+.game-info {
+    flex: 1;
+}
+
+.game-title {
+    font-weight: bold;
+    color: #00ffff;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+
+.game-meta {
+    display: flex;
+    gap: 10px;
+    font-size: 0.85em;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background: rgba(0, 255, 136, 0.2);
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid #00ff88;
+}
+
+.priority-urgent {
+    background: rgba(255, 80, 80, 0.2);
+    border-color: #ff5050;
+}
+
+.priority-high {
+    background: rgba(255, 165, 0, 0.2);
+    border-color: #ffa500;
+}
+
+.priority-medium {
+    background: rgba(255, 255, 0, 0.2);
+    border-color: #ffff00;
+}
+
+.priority-low {
+    background: rgba(0, 255, 136, 0.2);
+    border-color: #00ff88;
+}
+
+.game-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: 10px;
+}
+
+.status-btn,
+.delete-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.status-btn {
+    background: rgba(0, 150, 255, 0.3);
+    color: #00ff88;
+    border: 1px solid #00ff88;
+}
+
+.status-btn:hover {
+    background: rgba(0, 150, 255, 0.5);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+}
+
+.delete-btn {
+    background: rgba(255, 80, 80, 0.3);
+    color: #ff5050;
+    border: 1px solid #ff5050;
+}
+
+.delete-btn:hover {
+    background: rgba(255, 80, 80, 0.5);
+    box-shadow: 0 0 10px rgba(255, 80, 80, 0.4);
+}
+
+.empty-state {
+    text-align: center;
+    color: #707070;
+    padding: 30px;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .games-container {
+        grid-template-columns: 1fr;
+    }
+
+    .input-section,
+    .filters {
+        flex-direction: column;
+    }
+
+    .input-field,
+    .search-box,
+    .filter-select {
+        width: 100%;
+    }
+
+    .game-item {
+        flex-direction: column;
+    }
+
+    .game-actions {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}
