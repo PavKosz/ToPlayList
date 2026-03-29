@@ -16,9 +16,16 @@ class ToPlayList {
         document.getElementById('gameTitle').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') this.addGame();
         });
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            this.currentFilter.search = e.target.value.toLowerCase();
-            this.applyFilters();
+        // API search: call external game API and show results
+        document.getElementById('apiSearchBtn').addEventListener('click', () => {
+            const q = document.getElementById('apiSearchInput').value.trim();
+            if (q) this.searchGames(q);
+        });
+        document.getElementById('apiSearchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const q = e.target.value.trim();
+                if (q) this.searchGames(q);
+            }
         });
         document.getElementById('priorityFilter').addEventListener('change', (e) => {
             this.currentFilter.priority = e.target.value;
@@ -29,6 +36,25 @@ class ToPlayList {
             this.applyFilters();
         });
         document.getElementById('clearFilters').addEventListener('click', () => this.clearFilters());
+
+        // RAWG API key save/clear
+        const keyInput = document.getElementById('rawgKeyInput');
+        const saveBtn = document.getElementById('saveRawgKey');
+        const clearBtn = document.getElementById('clearRawgKey');
+        if (keyInput) {
+            const existing = localStorage.getItem('rawgApiKey') || '';
+            keyInput.value = existing;
+        }
+        if (saveBtn) saveBtn.addEventListener('click', () => {
+            const val = document.getElementById('rawgKeyInput').value.trim();
+            localStorage.setItem('rawgApiKey', val);
+            alert('RAWG API key saved.');
+        });
+        if (clearBtn) clearBtn.addEventListener('click', () => {
+            localStorage.removeItem('rawgApiKey');
+            if (document.getElementById('rawgKeyInput')) document.getElementById('rawgKeyInput').value = '';
+            alert('RAWG API key cleared.');
+        });
     }
 
     addGame() {
@@ -59,6 +85,74 @@ class ToPlayList {
         document.getElementById('gameGenre').value = 'action';
     }
 
+    // Add a game coming from an external API search result
+    addGameFromApi(apiGame) {
+        const title = apiGame.name || 'Unknown Title';
+        const genre = (apiGame.genres && apiGame.genres[0] && apiGame.genres[0].slug) || 'other';
+        const game = {
+            id: Date.now(),
+            title,
+            priority: 'medium',
+            genre,
+            status: 'backlog',
+            dateAdded: new Date().toLocaleDateString(),
+            meta: {
+                released: apiGame.released || '',
+                rating: apiGame.rating || 0,
+                image: apiGame.background_image || ''
+            }
+        };
+
+        this.games.unshift(game);
+        this.saveGames();
+        this.applyFilters();
+    }
+
+    // Search games using RAWG API. Reads API key from localStorage 'rawgApiKey'.
+    async searchGames(query) {
+        const RAWG_API_KEY = localStorage.getItem('rawgApiKey') || '';
+        const resultsContainer = document.getElementById('searchResults');
+        resultsContainer.innerHTML = 'Searching...';
+        try {
+            const keyParam = RAWG_API_KEY ? `&key=${RAWG_API_KEY}` : '';
+            const url = `https://api.rawg.io/api/games?search=${encodeURIComponent(query)}${keyParam}&page_size=10`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('API error');
+            const data = await res.json();
+            const results = data.results || [];
+            this.renderSearchResults(results);
+        } catch (err) {
+            resultsContainer.innerHTML = 'Error searching. Check network or API key.';
+            console.error(err);
+        }
+    }
+
+    renderSearchResults(results) {
+        const resultsContainer = document.getElementById('searchResults');
+        resultsContainer.innerHTML = '';
+        if (!results.length) {
+            resultsContainer.innerHTML = '<div class="no-results">No results</div>';
+            return;
+        }
+        results.forEach(g => {
+            const item = document.createElement('div');
+            item.className = 'search-item';
+            item.innerHTML = `
+                <div class="search-thumb">${g.background_image ? `<img src="${g.background_image}" alt="${this.escapeHtml(g.name)}" />` : ''}</div>
+                <div class="search-body">
+                    <div class="search-title">${this.escapeHtml(g.name)}</div>
+                    <div class="search-meta">${g.released ? `Released: ${g.released}` : ''} ${g.rating ? `• Rating: ${g.rating}` : ''}</div>
+                </div>
+                <div class="search-actions">
+                    <button class="add-from-api" data-id="${g.id}">Add</button>
+                </div>
+            `;
+            const btn = item.querySelector('.add-from-api');
+            btn.addEventListener('click', () => this.addGameFromApi(g));
+            resultsContainer.appendChild(item);
+        });
+    }
+
     deleteGame(id) {
         if (confirm('Remove this game from your list?')) {
             this.games = this.games.filter(g => g.id !== id);
@@ -87,7 +181,10 @@ class ToPlayList {
     }
 
     clearFilters() {
-        document.getElementById('searchInput').value = '';
+        const apiSearch = document.getElementById('apiSearchInput');
+        if (apiSearch) apiSearch.value = '';
+        const resultsContainer = document.getElementById('searchResults');
+        if (resultsContainer) resultsContainer.innerHTML = '';
         document.getElementById('priorityFilter').value = '';
         document.getElementById('statusFilter').value = '';
         this.currentFilter = { priority: '', status: '', search: '' };

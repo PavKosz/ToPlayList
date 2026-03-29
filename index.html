@@ -14,7 +14,17 @@
         </header>
 
         <div class="filters">
-            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search games...">
+            <div class="api-search">
+                <input type="text" id="apiSearchInput" class="search-box" placeholder="🔍 Search games (API)...">
+                <button id="apiSearchBtn" class="search-btn">Search</button>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+            <div class="api-key">
+                <input type="text" id="rawgKeyInput" class="search-box" placeholder="RAWG API key (optional)">
+                <button id="saveRawgKey" class="search-btn">Save Key</button>
+                <button id="clearRawgKey" class="clear-btn">Clear Key</button>
+                <a href="https://rawg.io/apidocs" target="_blank" class="key-link">Get RAWG key</a>
+            </div>
             <select id="priorityFilter" class="filter-select">
                 <option value="">All Priorities</option>
                 <option value="urgent">🔴 Urgent</option>
