@@ -14,6 +14,21 @@ body {
     min-height: 100vh;
     padding: 20px;
 }
+/* Background layers for smooth random slideshow */
+#bgLayers { position: fixed; inset: 0; z-index: -1; }
+.bg-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+.bg-layer.visible { opacity: 1; }
+
+/* Make sure content is above the background */
+.container { position: relative; z-index: 1; }
 
 .container {
     max-width: 1200px;
